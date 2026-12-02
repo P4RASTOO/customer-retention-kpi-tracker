@@ -1,5 +1,3 @@
-# file:///Users/pres/Downloads/gemini_generated_video_ea244b59.mp4
-
 # Monthly P&L Variance Analyzer
 
 ## The Story: From Raw Ledger Chaos to Executive Clarity
