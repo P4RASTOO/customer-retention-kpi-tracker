@@ -1,11 +1,18 @@
 > 📊 **[Launch Interactive P&L Variance Analyzer](https://p4rastoo.github.io/monthly_p_l_variance_analyzer_executive_report/monthly_p_l_variance_analyzer_executive_report.html#analyzer)** — Open the live browser dashboard to explore charts, edit ledger rows inline, upload custom CSV files, and export `pnl_executive_summary.txt`.
 
 
-
 # Monthly P&L Variance Analyzer
 
-## From Raw Ledger Chaos to Executive Clarity
+> 📊 **[Launch Interactive P&L Variance Analyzer](https://p4rastoo.github.io/monthly_p_l_variance_analyzer_executive_report/monthly_p_l_variance_analyzer_executive_report.html#analyzer)** — Open the live browser report to explore charts, edit monthly figures, upload a CSV, and download `pnl_executive_summary.txt`.
 
+## What This Project Does in Plain English
+Instead of manually scanning rows in a spreadsheet to calculate monthly profit/loss changes, this Python script reads a monthly ledger once and calculates:
+* 📈 **Total Net P&L** across all reporting months
+* 🔄 **Month-over-Month Change** (how much profit/loss shifted from one month to the next)
+* 🚀 **Biggest Monthly Gain & 📉 Steepest Monthly Drop** (which month had the largest jump or fall)
+* 📝 **Executive Summary Export** ready to share or save
+
+## How It Works (The Story)
 ### 1. The Ordinary World
 Every month, financial performance sits locked inside a static CSV ledger (`monthly_pnl.csv`)—row after row of dates and net profit/loss figures. On the surface, the numbers exist, yet leadership has no immediate view of cumulative trajectory, monthly volatility, or the exact turning points that shaped the fiscal period.
 
@@ -26,7 +33,7 @@ At the end of the run, raw rows resolve into a concise executive summary (`repor
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 pnl-variance-analyzer/
