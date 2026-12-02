@@ -1,6 +1,6 @@
 # Monthly P&L Variance Analyzer
 
-## The Story: From Raw Ledger Chaos to Executive Clarity
+## From Raw Ledger Chaos to Executive Clarity
 
 ### 1. The Ordinary World
 Every month, financial performance sits locked inside a static CSV ledger (`monthly_pnl.csv`)—row after row of dates and net profit/loss figures. On the surface, the numbers exist, yet leadership has no immediate view of cumulative trajectory, monthly volatility, or the exact turning points that shaped the fiscal period.
