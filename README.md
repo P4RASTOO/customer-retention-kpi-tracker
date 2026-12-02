@@ -1,6 +1,3 @@
-> 📊 **[Launch Interactive P&L Variance Analyzer](https://p4rastoo.github.io/monthly_p_l_variance_analyzer_executive_report/monthly_p_l_variance_analyzer_executive_report.html#analyzer)** — Open the live browser dashboard to explore charts, edit ledger rows inline, upload custom CSV files, and export `pnl_executive_summary.txt`.
-
-
 # Monthly P&L Variance Analyzer
 
 > 📊 **[Launch Interactive P&L Variance Analyzer](https://p4rastoo.github.io/monthly_p_l_variance_analyzer_executive_report/monthly_p_l_variance_analyzer_executive_report.html#analyzer)** — Open the live browser report to explore charts, edit monthly figures, upload a CSV, and download `pnl_executive_summary.txt`.
