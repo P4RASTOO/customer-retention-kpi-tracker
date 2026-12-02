@@ -1,15 +1,19 @@
 # Monthly P&L Variance Analyzer
 
-> 📊 **[Launch Interactive P&L Variance Analyzer](https://p4rastoo.github.io/monthly_p_l_variance_analyzer_executive_report/monthly_p_l_variance_analyzer_executive_report.html#analyzer)** — Open the live browser report to explore charts, edit monthly figures, upload a CSV, and download `pnl_executive_summary.txt`.
+> 📊 **[Launch Interactive P&L Variance Analyzer](https://p4rastoo.github.io/monthly_p_l_variance_analyzer_executive_report/monthly_p_l_variance_analyzer_executive_report.html#analyzer)** — Click to open the live interactive report in your browser (view charts, test sample or custom CSV data, edit numbers, and export a summary).
 
-## What This Project Does in Plain English
-Instead of manually scanning rows in a spreadsheet to calculate monthly profit/loss changes, this Python script reads a monthly ledger once and calculates:
-* 📈 **Total Net P&L** across all reporting months
-* 🔄 **Month-over-Month Change** (how much profit/loss shifted from one month to the next)
-* 🚀 **Biggest Monthly Gain & 📉 Steepest Monthly Drop** (which month had the largest jump or fall)
-* 📝 **Executive Summary Export** ready to share or save
+## 💡 Project Snapshot (For Non-Technical Readers)
+* **The Challenge:** Reviewing multi-year monthly profit-and-loss records by hand to spot trends, big swings, and overall totals is slow and easy to miscalculate.
+* **The Solution:** A lightweight Python script (`src/analyze_pnl.py`) and an interactive web report that read monthly financial rows, calculate key totals and month-to-month changes automatically, and produce a clean summary.
+* **The Value:** Faster, more consistent financial reporting with clear visibility into growth milestones and sharp downturns.
 
-## How It Works (The Story)
+## 🎯 Skills & Capabilities Demonstrated
+* **Financial & Data Accuracy:** Tracks total months analyzed, cumulative net profit/loss, average monthly change, largest monthly gain, and steepest monthly drop.
+* **Workflow Automation:** Replaces repetitive manual checking with a repeatable single-pass process using Python's built-in `csv` and `pathlib` modules (no extra packages needed).
+* **Executive Communication:** Turns raw row-by-row records into a concise text summary (`reports/pnl_executive_summary.txt`) and an easy-to-explore visual dashboard.
+
+## 📖 How It Works: From Raw Ledger Chaos to Executive Clarity
+
 ### 1. The Ordinary World
 Every month, financial performance sits locked inside a static CSV ledger (`monthly_pnl.csv`)—row after row of dates and net profit/loss figures. On the surface, the numbers exist, yet leadership has no immediate view of cumulative trajectory, monthly volatility, or the exact turning points that shaped the fiscal period.
 
