@@ -2,7 +2,7 @@
 
 > 📊 **[Launch Interactive P&L Variance Analyzer](https://p4rastoo.github.io/monthly_p_l_variance_analyzer_executive_report/monthly_p_l_variance_analyzer_executive_report.html#analyzer)** — Click to open the live interactive report in your browser (view charts, test sample or custom CSV data, edit numbers, and export a summary).
 
-## 💡 Business Impact & Overview
+## 💡 Executive Summary
 * **The Challenge:** Reviewing multi-year monthly profit-and-loss records by hand to spot trends, big swings, and overall totals is slow and easy to miscalculate.
 * **The Solution:** A lightweight Python script (`src/analyze_pnl.py`) and an interactive web report that read monthly financial rows, calculate key totals and month-to-month changes automatically, and produce a clean summary.
 * **The Value:** Faster, more consistent financial reporting with clear visibility into growth milestones and sharp downturns.
