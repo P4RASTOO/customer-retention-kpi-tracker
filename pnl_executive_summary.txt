@@ -1,7 +1,8 @@
-Financial Analysis
-----------------------------
-Total Months: 86
-Total: $22564198
-Average Change: $-8311.11
-Greatest Increase in Profits: May-15 ($2073635)
-Greatest Decrease in Losses: Feb-14 ($-1825558)
+CUSTOMER RETENTION KPI — EXECUTIVE SUMMARY
+==========================================
+Reporting Months Analyzed : 72
+Cumulative Net Retention  : $174,031.45
+Avg Monthly Net Change    : $2,417.10
+Avg Month-over-Month Swing: +$48.27
+Peak Expansion Month      : 2026-03 (+$5,365.13)
+Steepest Contraction Month: 2023-05 (-$1,834.08)
