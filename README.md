@@ -1,48 +1,27 @@
-# Monthly P&L Variance Analyzer
+# Customer Retention & KPI Variance Tracker
 
-> 📊 **[Launch Interactive P&L Variance Analyzer](https://p4rastoo.github.io/monthly_p_l_variance_analyzer_executive_report/monthly_p_l_variance_analyzer_executive_report.html#analyzer)** — Click to open the live interactive report in your browser (view charts, test sample or custom CSV data, edit numbers, and export a summary).
+📊 **[Launch Interactive Retention & KPI Dashboard](https://p4rastoo.github.io/customer-retention-kpi-tracker/)** — View monthly net retention trends, inspect month-over-month swings, edit or upload CSV data, and export a text executive summary.
 
 ## 💡 Executive Summary
-* **The Challenge:** Reviewing multi-year monthly profit-and-loss records by hand to spot trends, big swings, and overall totals is slow and easy to miscalculate.
-* **The Solution:** A lightweight Python script (`src/analyze_pnl.py`) and an interactive web report that read monthly financial rows, calculate key totals and month-to-month changes automatically, and produce a clean summary.
-* **The Value:** Faster, more consistent financial reporting with clear visibility into growth milestones and sharp downturns.
+* **The Challenge:** Reviewing multi-year monthly subscription and retention records manually makes it slow to spot churn dips, measure net expansion momentum, or pinpoint turning points across reporting periods.
+* **The Solution:** A single-pass Python analyzer (`src/analyze_retention.py`) using Python's built-in `csv` and `pathlib` modules alongside an interactive browser dashboard (`index.html`) that processes monthly retention deltas and outputs an executive summary (`reports/retention_executive_summary.txt`).
+* **The Value:** Faster, repeatable KPI reporting that highlights cumulative net retention growth, average month-over-month movement, peak expansion months, and sharpest contraction months for account health and retention reviews.
 
-## 🎯 Skills & Capabilities Demonstrated
-* **Financial & Data Accuracy:** Tracks total months analyzed, cumulative net profit/loss, average monthly change, largest monthly gain, and steepest monthly drop.
-* **Workflow Automation:** Replaces repetitive manual checking with a repeatable single-pass process using Python's built-in `csv` and `pathlib` modules (no extra packages needed).
-* **Executive Communication:** Turns raw row-by-row records into a concise text summary (`reports/pnl_executive_summary.txt`) and an easy-to-explore visual dashboard.
+## 🎯 Key Metrics & Capabilities
+* **72-Month Sample Ledger (`2021-01` to `2026-12`):** Uses simulated monthly subscription net retention change data (`Month,Net_Retention_Change`) to demonstrate KPI tracking across six full years:
+  * **Cumulative Net Retention:** `$174,031.45`
+  * **Average Monthly Net Change:** `$2,417.10` (average month-over-month swing: `+$48.27`)
+  * **Peak Expansion Month:** `2026-03` (`+$5,365.13`)
+  * **Steepest Contraction Month:** `2023-05` (`-$1,834.08`)
+* **Zero External Dependencies for Python CLI:** Runs cleanly with standard-library `csv` and `pathlib`.
+* **Interactive Browser Exploration:** Supports live row edits, adding/removing months, uploading a custom CSV (`Month,Net_Retention_Change`), resetting sample data, and exporting a `.txt` summary.
 
-## 📖 How It Works: From Raw Ledger Chaos to Executive Clarity
-
-### 1. The Ordinary World
-Every month, financial performance sits locked inside a static CSV ledger (`monthly_pnl.csv`)—row after row of dates and net profit/loss figures. On the surface, the numbers exist, yet leadership has no immediate view of cumulative trajectory, monthly volatility, or the exact turning points that shaped the fiscal period.
-
-### 2. The Call to Adventure
-Manually scrolling through multi-year profit and loss records to calculate month-over-month swings is slow, repetitive, and prone to human error. The mission was clear: build a lightweight, automated Python pipeline capable of reading raw ledger rows once and turning them into decision-ready financial insights.
-
-### 3. Crossing the Threshold
-Using Python's standard library (`csv` and `pathlib`), the script opens the ledger stream without external dependencies or heavy memory overhead. It skips the header row, anchors on the opening period as its baseline (`previous_pnl`), and steps into the chronological loop.
-
-### 4. Trials, Volatility & Turning Points
-As the pipeline traverses each reporting period, it tracks the shifting financial terrain in a single pass:
-* **Cumulative Performance (`cumulative_net_pnl`):** Aggregates net profit and loss across all months.
-* **Month-over-Month Momentum (`mom_variances`):** Measures the exact dollar delta between consecutive periods.
-* **Peak Inflection Points:** Captures both the strongest single-month surge (`peak_monthly_gain`) and the sharpest downturn (`steepest_monthly_drop`).
-
-### 5. The Return with the Elixir
-At the end of the run, raw rows resolve into a concise executive summary (`reports/pnl_executive_summary.txt`) highlighting total months analyzed, cumulative net P&L, average monthly variance, and the exact months of peak gain and loss—turning raw accounting records into actionable clarity.
-
----
-
-## 📁 Project Structure
-
+## 📁 Repository Structure
 ```text
-pnl-variance-analyzer/
-├── data/
-│   └── raw/
-│       └── monthly_pnl.csv
-├── reports/
-│   └── pnl_executive_summary.txt
-├── src/
-│   └── analyze_pnl.py
+customer-retention-kpi-tracker/
+├── .github/workflows/static.yml          # GitHub Pages deployment workflow
+├── data/raw/monthly_retention_kpis.csv  # 72-month sample retention delta dataset
+├── reports/retention_executive_summary.txt
+├── src/analyze_retention.py              # Single-pass Python KPI summary generator
+├── index.html                          # Interactive browser dashboard
 └── README.md
