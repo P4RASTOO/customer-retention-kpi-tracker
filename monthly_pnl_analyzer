@@ -1,64 +1,72 @@
-# Dependencies
-import os # for file path
-import csv # for reading csv file
 from pathlib import Path
-
-# Export the results to text file
-
-
-#current_dir = os.getcwd() # get current working dir
-#print(current_dir)
+import csv
 
 
-# Files to load and output
-path_budget_data = Path("Resources", "budget_data.csv")
+def analyze_retention_kpis(
+    csv_path: Path = Path("data/raw/monthly_retention_kpis.csv"),
+    report_path: Path = Path("reports/retention_executive_summary.txt"),
+) -> str:
+    """Single-pass analyzer for monthly customer retention KPI deltas."""
+    if not csv_path.exists():
+        raise FileNotFoundError(f"Input CSV not found: {csv_path}")
 
-# Track various financial parameters
-total_months = 0
-net_change_list = []
-greatest_increase = ["", 0]
-greatest_decrease = ["", 9999999999999999999]
-total_net = 0
+    total_months = 0
+    cumulative_net = 0.0
+    previous_val = None
+    mom_variances = []
 
-# Read the csv and convert it into a list of dictionaries
-with open(path_budget_data) as financial_data:
-    reader = csv.reader(financial_data)
-    
-    # Read the header row
-    header = next(reader)
-    
-    # Extract first row to avoid appending to net_change_list
-    first_row = next(reader)
-    
-    # Track the total
-    total_months += 1
-    total_net += int(first_row[1])
-    previous_net = int(first_row[1])
-    
-    for row in reader:
-        total_months += 1
-        total_net += int(row[1])
+    peak_month = None
+    peak_val = None
+    drop_month = None
+    drop_val = None
 
-        # Track the net change
-        net_change = int(row[1]) - previous_net
-        previous_net = int(row[1])
-        net_change_list.append(net_change)
-        
-        # Track the greatest increase and decrease
-        if net_change > greatest_increase[1]:
-            greatest_increase = [row[0], net_change]
-        
-        if net_change < greatest_decrease[1]:
-            greatest_decrease = [row[0], net_change]
-        
-# Calculate the average net change
-average_net_change = sum(net_change_list) / len(net_change_list)
+    with csv_path.open("r", newline="", encoding="utf-8") as handle:
+        reader = csv.DictReader(handle)
+        for row in reader:
+            month = (row.get("Month") or "").strip()
+            raw_val = (row.get("Net_Retention_Change") or "").strip()
+            if not month or not raw_val:
+                continue
 
-# Print the results
-print("Financial Analysis")
-print("----------------------------")
-print(f"Total Months: {total_months}")
-print(f"Total: ${total_net}")
-print(f"Average Change: ${average_net_change:.2f}")
-print(f"Greatest Increase in Profits: {greatest_increase[0]} (${greatest_increase[1]})")
-print(f"Greatest Decrease in Losses: {greatest_decrease[0]} (${greatest_decrease[1]})")
+            val = float(raw_val)
+            total_months += 1
+            cumulative_net += val
+
+            if previous_val is not None:
+                mom_variances.append(val - previous_val)
+            previous_val = val
+
+            if peak_val is None or val > peak_val:
+                peak_val = val
+                peak_month = month
+
+            if drop_val is None or val < drop_val:
+                drop_val = val
+                drop_month = month
+
+    if total_months == 0:
+        raise ValueError("No valid monthly retention rows found in CSV.")
+
+    avg_monthly_change = cumulative_net / total_months
+    avg_mom_variance = (
+        sum(mom_variances) / len(mom_variances) if mom_variances else 0.0
+    )
+
+    summary = (
+        "CUSTOMER RETENTION KPI — EXECUTIVE SUMMARY\n"
+        "==========================================\n"
+        f"Reporting Months Analyzed : {total_months}\n"
+        f"Cumulative Net Retention  : ${cumulative_net:,.2f}\n"
+        f"Avg Monthly Net Change    : ${avg_monthly_change:,.2f}\n"
+        f"Avg Month-over-Month Swing: ${avg_mom_variance:+,.2f}\n"
+        f"Peak Expansion Month      : {peak_month} (${peak_val:+,.2f})\n"
+        f"Steepest Contraction Month: {drop_month} (${drop_val:+,.2f})\n"
+    )
+
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(summary, encoding="utf-8")
+    return summary
+
+
+if __name__ == "__main__":
+    print(analyze_retention_kpis())
